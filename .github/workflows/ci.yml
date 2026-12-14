@@ -20,26 +20,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Maximize Build Space
-        uses: jlumbroso/free-disk-space@v1.3.1
+        uses: jlumbroso/free-disk-space@v2.0.0
         with:
-          android: true
-          dotnet: true
-          haskell: true
+          preinstalled-runtimes: false
           large-packages: false
-          docker-images: true
-          swap-storage: true
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Run tests, build plugin, and verify structure
         run: ./gradlew test buildPlugin verifyPluginStructure --stacktrace
@@ -48,7 +44,7 @@ jobs:
         run: ./gradlew verifyPlugin --stacktrace
 
       - name: Upload built plugin ZIP
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: autotouch-jetbrains-plugin
           path: build/distributions/autotouch-jetbrains-*.zip

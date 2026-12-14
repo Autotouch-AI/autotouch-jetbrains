@@ -19,7 +19,7 @@ import com.intellij.openapi.wm.ToolWindow
 import com.intellij.openapi.wm.ToolWindowFactory
 import com.intellij.openapi.wm.ToolWindowManager
 import com.intellij.ui.JBColor
-import com.intellij.ui.JBSplitPane
+import com.intellij.ui.JBSplitter
 import com.intellij.ui.components.JBCheckBox
 import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBScrollPane
@@ -34,6 +34,7 @@ import java.awt.BorderLayout
 import java.awt.FlowLayout
 import java.awt.Font
 import javax.swing.JButton
+import javax.swing.JComponent
 import javax.swing.JPanel
 import javax.swing.ListSelectionModel
 import javax.swing.table.DefaultTableModel
@@ -193,7 +194,7 @@ class AutotouchToolWindowPanel(private val project: Project) {
             add(searchButton, BorderLayout.EAST)
         }
 
-        val split = JBSplitPane(true, JBScrollPane(leadTable), JBScrollPane(leadDetailArea), 0.55f)
+        val split = createVerticalSplitter(JBScrollPane(leadTable), JBScrollPane(leadDetailArea), 0.55f)
         return JPanel(BorderLayout()).apply {
             add(controls, BorderLayout.NORTH)
             add(split, BorderLayout.CENTER)
@@ -214,7 +215,7 @@ class AutotouchToolWindowPanel(private val project: Project) {
             add(rightControls, BorderLayout.EAST)
         }
 
-        val split = JBSplitPane(true, JBScrollPane(companyTable), JBScrollPane(companyDetailArea), 0.55f)
+        val split = createVerticalSplitter(JBScrollPane(companyTable), JBScrollPane(companyDetailArea), 0.55f)
         return JPanel(BorderLayout()).apply {
             add(controls, BorderLayout.NORTH)
             add(split, BorderLayout.CENTER)
@@ -248,11 +249,17 @@ class AutotouchToolWindowPanel(private val project: Project) {
             .panel
             .apply { border = JBUI.Borders.empty(8) }
 
-        val split = JBSplitPane(true, JBScrollPane(formsPanel), JBScrollPane(createOutputArea), 0.65f)
+        val split = createVerticalSplitter(JBScrollPane(formsPanel), JBScrollPane(createOutputArea), 0.65f)
         return JPanel(BorderLayout()).apply {
             add(split, BorderLayout.CENTER)
         }
     }
+
+    private fun createVerticalSplitter(top: JComponent, bottom: JComponent, proportion: Float): JBSplitter =
+        JBSplitter(true, proportion).apply {
+            firstComponent = top
+            secondComponent = bottom
+        }
 
     fun checkConnection() {
         runWithClient("Checking Autotouch connection...") { client ->
