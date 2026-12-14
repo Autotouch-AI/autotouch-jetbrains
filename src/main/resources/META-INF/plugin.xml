@@ -1,0 +1,69 @@
+<idea-plugin>
+    <id>ai.autotouch.jetbrains</id>
+    <name>Autotouch AI</name>
+    <vendor email="support@autotouch.ai" url="https://www.autotouch.ai">Autotouch AI</vendor>
+
+    <description><![CDATA[
+        <p><b>Autotouch AI</b> is the AI-first sales engagement platform for growing sales teams. AI agents research accounts, find verified emails and mobiles, build sequences, and queue parallel-dialer calls. Reps approve every email and message before it goes out, and have the conversations.</p>
+        <p>Connect your JetBrains IDE directly to your Autotouch workspace via the Autotouch REST API:</p>
+        <ul>
+            <li><b>Tool Window:</b> Search leads and companies, inspect full JSON records, and create leads or companies from IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, or PhpStorm.</li>
+            <li><b>Secure Credential Storage:</b> Store your scoped Developer API Key (<code>stk_...</code>) in JetBrains <code>PasswordSafe</code> — never written to project files or plain-text settings.</li>
+            <li><b>Quick Actions:</b> Check your API connection and granted scopes, search leads and companies from the Tools menu or Search Everywhere, and open API and MCP documentation.</li>
+        </ul>
+        <p>Requires an Autotouch account and a scoped Developer API Key. See the <a href="https://www.autotouch.ai/docs/api/quickstart">API Quickstart</a> or connect AI coding agents via our hosted <a href="https://www.autotouch.ai/docs/api/connect-chatgpt-claude">MCP server</a>.</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h3>0.1.0</h3>
+        <ul>
+            <li>Initial release of the official Autotouch AI plugin for JetBrains IDEs.</li>
+            <li>Added Autotouch AI tool window for searching and inspecting leads and companies, plus creating leads and companies via the Autotouch REST API.</li>
+            <li>Added <b>Settings | Tools | Autotouch AI</b> with secure API key storage via JetBrains <code>PasswordSafe</code>, customizable API base URL, and built-in connection testing.</li>
+            <li>Added Tools menu and Search Everywhere actions: Check Autotouch Connection, Search Autotouch Leads, Search Autotouch Companies, and Open Autotouch Docs.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+                parentId="tools"
+                instance="ai.autotouch.jetbrains.settings.AutotouchSettingsConfigurable"
+                id="ai.autotouch.jetbrains.settings.AutotouchSettingsConfigurable"
+                displayName="Autotouch AI"/>
+
+        <toolWindow
+                id="Autotouch AI"
+                anchor="right"
+                icon="/icons/autotouchToolWindow.svg"
+                factoryClass="ai.autotouch.jetbrains.toolwindow.AutotouchToolWindowFactory"/>
+
+        <notificationGroup
+                id="Autotouch AI"
+                displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="Autotouch.ToolsMenu" text="Autotouch AI" popup="true" icon="/icons/autotouchToolWindow.svg">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="ai.autotouch.jetbrains.actions.CheckConnectionAction"
+                    class="ai.autotouch.jetbrains.actions.CheckConnectionAction"
+                    text="Check Autotouch Connection"
+                    description="Verify your Autotouch Developer API key and granted scopes"/>
+            <action id="ai.autotouch.jetbrains.actions.SearchLeadsAction"
+                    class="ai.autotouch.jetbrains.actions.SearchLeadsAction"
+                    text="Search Autotouch Leads"
+                    description="Search leads in your Autotouch workspace"/>
+            <action id="ai.autotouch.jetbrains.actions.SearchCompaniesAction"
+                    class="ai.autotouch.jetbrains.actions.SearchCompaniesAction"
+                    text="Search Autotouch Companies"
+                    description="Search companies in your Autotouch workspace"/>
+            <separator/>
+            <action id="ai.autotouch.jetbrains.actions.OpenDocsAction"
+                    class="ai.autotouch.jetbrains.actions.OpenDocsAction"
+                    text="Open Autotouch Docs"
+                    description="Open the Autotouch API and MCP documentation"/>
+        </group>
+    </actions>
+</idea-plugin>
